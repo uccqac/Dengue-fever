@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>登革熱預防宣導 學習成果測驗卷 / Tes Hasil Pembelajaran Sosialisasi Pencegahan Demam Berdarah</title>
+<style>
+  * { box-sizing: border-box; font-family: "Microsoft JhengHei","Segoe UI",Arial,sans-serif; }
+  body { background:#f2f6f8; margin:0; padding:16px; color:#222; }
+  .container { max-width:760px; margin:0 auto; background:#fff; border-radius:10px; box-shadow:0 2px 10px rgba(0,0,0,.08); padding:24px; }
+  h1 { text-align:center; color:#1a5276; font-size:1.3em; margin-bottom:4px;}
+  h1 .sub { display:block; font-size:0.7em; color:#666; font-weight:normal; margin-top:4px;}
+  .info { background:#eaf2f8; border-radius:8px; padding:14px; margin:16px 0; }
+  .info label { display:block; margin:8px 0 4px; font-weight:bold; }
+  .info .sub-label { font-weight:normal; color:#666; font-size:0.85em;}
+  .info select, .info input { width:100%; padding:8px; border:1px solid #ccc; border-radius:6px; font-size:1em; }
+  .question { border:1px solid #e0e0e0; border-radius:8px; padding:14px; margin:14px 0; }
+  .q-title { font-weight:bold; margin-bottom:4px; }
+  .q-title-id { color:#555; font-style:italic; font-size:0.9em; margin-bottom:8px; }
+  .option { display:block; margin:6px 0; padding:8px; border:1px solid #ddd; border-radius:6px; cursor:pointer; transition:.15s; }
+  .option:hover { background:#f5faff; }
+  .option input { margin-right:8px; }
+  .option.correct { background:#d4efdf; border-color:#27ae60; }
+  .option.incorrect { background:#fadbd8; border-color:#e74c3c; }
+  .feedback { margin-top:8px; font-weight:bold; }
+  .feedback.correct { color:#27ae60; }
+  .feedback.incorrect { color:#e74c3c; }
+  .submit-btn { display:block; width:100%; padding:14px; margin-top:20px; background:#1a5276; color:#fff; border:none; border-radius:8px; font-size:1.1em; cursor:pointer; }
+  .submit-btn:disabled { background:#aaa; cursor:not-allowed; }
+  .result { text-align:center; font-size:1.4em; font-weight:bold; margin-top:20px; padding:20px; border-radius:8px; background:#eaf2f8; display:none; }
+  .result .sub { display:block; font-size:0.7em; color:#666; margin-top:6px; }
+  .progress { text-align:right; font-size:0.85em; color:#888; margin-top:-8px; margin-bottom:10px; }
+  .lang-note { font-size:0.85em; color:#888; }
+  .video-section { margin:16px 0; }
+  .video-tabs { display:flex; gap:8px; margin-bottom:10px; }
+  .video-tab { flex:1; padding:10px; border:1px solid #1a5276; background:#fff; color:#1a5276; border-radius:6px; cursor:pointer; font-size:0.95em; }
+  .video-tab.active { background:#1a5276; color:#fff; }
+  .video-wrapper { position:relative; width:100%; padding-bottom:56.25%; border-radius:8px; overflow:hidden; }
+  .video-wrapper iframe { position:absolute; top:0; left:0; width:100%; height:100%; border:0; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>環球水泥股份有限公司<br>登革熱預防宣導 學習成果測驗卷
+    <span class="sub">Sosialisasi Pencegahan Demam Berdarah - Tes Hasil Pembelajaran</span>
+  </h1>
+  <p style="text-align:center;" class="lang-note">請選出最適合的答案，共10題，每題10分，總分100分<br>Pilih jawaban yang paling tepat, total 10 soal, masing-masing 10 poin, total 100 poin</p>
+
+  <div class="video-section">
+    <div class="video-tabs">
+      <button class="video-tab active" id="tabZh" onclick="switchVideo('zh')">中文版影片</button>
+      <button class="video-tab" id="tabId" onclick="switchVideo('id')">Video Bahasa Indonesia</button>
+    </div>
+    <div class="video-wrapper">
+      <iframe id="videoFrame" src="https://www.youtube.com/embed/ZSW6ofcEZNI" title="登革熱預防宣導影片" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+    <p class="lang-note" style="text-align:center;">請先觀看完整教育訓練影片，再開始作答測驗。<br>Harap tonton video pelatihan secara lengkap sebelum mulai mengerjakan tes.</p>
+  </div>
+
+  <div class="info">
+    <label>場別 / Lokasi <span class="sub-label">(Site)</span></label>
+    <select id="site" required>
+      <option value="">請選擇 / Pilih</option>
+      <option value="業務本部">業務本部 / Kantor Pusat Bisnis</option>
+      <option value="嘉義場">嘉義場 / Lokasi Chiayi</option>
+      <option value="麻豆場">麻豆場 / Lokasi Madou</option>
+      <option value="永康場">永康場 / Lokasi Yongkang</option>
+      <option value="台南場">台南場 / Lokasi Tainan</option>
+      <option value="大湖場">大湖場 / Lokasi Dahu</option>
+      <option value="楠梓場">楠梓場 / Lokasi Nanzi</option>
+      <option value="鳳山場">鳳山場 / Lokasi Fengshan</option>
+      <option value="小港場">小港場 / Lokasi Xiaogang</option>
+      <option value="潮州場">潮州場 / Lokasi Chaozhou</option>
+    </select>
+
+    <label>工號 / Nomor Karyawan</label>
+    <input type="text" id="empid" required placeholder="請輸入工號 / Masukkan nomor karyawan">
+
+    <label>姓名 / Nama</label>
+    <input type="text" id="name" required placeholder="請輸入姓名 / Masukkan nama">
+  </div>
+
+  <form id="quizForm"></form>
+
+  <button class="submit-btn" id="submitBtn" onclick="submitQuiz()">提交測驗 / Kirim Tes</button>
+
+  <div class="result" id="resultBox"></div>
+</div>
+
+<script>
+// ====== 題目資料 / Data Soal ======
+// answer: index 0=A,1=B,2=C,3=D
+const questions = [
+{
+  zh: "1. 登革熱會直接在人與人之間傳播，不一定要透過蚊子叮咬。",
+  id: "1. Demam berdarah dapat menular secara langsung antar manusia, tidak harus melalui gigitan nyamuk.",
+  options: [
+    {zh:"A 否", id:"A Salah"},
+    {zh:"B 是", id:"B Benar"}
+  ],
+  answer: 0
+},
+{
+  zh: "2. 埃及斑蚊主要喜歡棲息在室內的陰暗處，例如衣櫃或窗簾後方。",
+  id: "2. Nyamuk Aedes aegypti lebih suka bersarang di tempat gelap di dalam ruangan, seperti di belakang lemari atau gorden.",
+  options: [
+    {zh:"A 否", id:"A Salah"},
+    {zh:"B 是", id:"B Benar"}
+  ],
+  answer: 1
+},
+{
+  zh: "3. 預防登革熱時，只要將容器中的水倒掉即可，不需要特別刷洗容器內壁。",
+  id: "3. Saat mencegah demam berdarah, cukup membuang air dari wadah saja, tidak perlu menyikat dinding wadah.",
+  options: [
+    {zh:"A 是", id:"A Benar"},
+    {zh:"B 否", id:"B Salah"}
+  ],
+  answer: 1
+},
+{
+  zh: "4. 若感染者出現持續高燒不退，應視為警示徵兆並立即就醫。",
+  id: "4. Jika penderita mengalami demam tinggi yang terus-menerus, hal ini harus dianggap sebagai tanda peringatan dan segera berobat ke dokter.",
+  options: [
+    {zh:"A 是", id:"A Benar"},
+    {zh:"B 否", id:"B Salah"}
+  ],
+  answer: 0
+},
+{
+  zh: "5. 白線斑蚊的活動高峰期主要集中在清晨和傍晚。",
+  id: "5. Masa aktif puncak nyamuk Aedes albopictus terutama terjadi pada pagi dan sore hari.",
+  options: [
+    {zh:"A 否", id:"A Salah"},
+    {zh:"B 是", id:"B Benar"}
+  ],
+  answer: 1
+},
+{
+  zh: "6. 登革熱的傳播需要四個關鍵因子同時存在，下列何者「不屬於」這四個關鍵因子？",
+  id: "6. Penularan demam berdarah membutuhkan empat faktor kunci yang ada secara bersamaan. Manakah yang BUKAN termasuk keempat faktor kunci tersebut?",
+  options: [
+    {zh:"A 有效治療藥物與抗生素", id:"A Obat dan antibiotik yang efektif"},
+    {zh:"B 適合的環境條件(如積水環境)", id:"B Kondisi lingkungan yang sesuai (seperti air tergenang)"},
+    {zh:"C 易感宿主(未具免疫力的人類)", id:"C Inang yang rentan (manusia yang belum memiliki kekebalan)"},
+    {zh:"D 登革熱病毒", id:"D Virus demam berdarah"}
+  ],
+  answer: 0
+},
+{
+  zh: "7. 在預拌場（混凝土場）室外環境中，下列哪一個地方最容易成為被忽視的病媒蚊孳生溫床？",
+  id: "7. Di lingkungan luar ruangan lokasi batching plant (pabrik beton), tempat manakah yang paling mudah menjadi sarang nyamuk vektor yang terabaikan?",
+  options: [
+    {zh:"A 積水且長時間不流通的水溝或地面凹洞", id:"A Selokan atau cekungan tanah yang tergenang air dan tidak mengalir dalam waktu lama"},
+    {zh:"B 運作中的攪拌機內部", id:"B Bagian dalam mixer yang sedang beroperasi"},
+    {zh:"C 每日均會清空並刷洗的飲水桶", id:"C Ember air minum yang dikosongkan dan disikat setiap hari"},
+    {zh:"D 通風良好且完全乾燥的辦公室桌面", id:"D Meja kantor yang berventilasi baik dan benar-benar kering"}
+  ],
+  answer: 0
+},
+{
+  zh: "8. 預防登革熱的口訣，下列哪一個是正確的?",
+  id: "8. Slogan untuk mencegah demam berdarah, mana yang benar?",
+  options: [
+    {zh:"A 拉、瞄、壓、掃", id:"A Tarik, Bidik, Tekan, Sapu"},
+    {zh:"B 沖、脫、泡、蓋、送", id:"B Bilas, Lepas, Rendam, Tutup, Kirim"},
+    {zh:"C 濕、搓、沖、捧、擦", id:"C Basahi, Gosok, Bilas, Tampung, Lap"},
+    {zh:"D 巡、倒、清、刷", id:"D Periksa, Tuang, Bersihkan, Sikat"}
+  ],
+  answer: 3
+},
+{
+  zh: "9. 登革熱感染後的常見臨床症狀「不包括」下列何者？",
+  id: "9. Gejala klinis umum setelah terinfeksi demam berdarah TIDAK termasuk yang mana?",
+  options: [
+    {zh:"A 後眼窩疼痛及肌肉關節痛", id:"A Nyeri di belakang bola mata serta nyeri otot dan sendi"},
+    {zh:"B 突發性高燒(38~40度)", id:"B Demam tinggi mendadak (38-40 derajat)"},
+    {zh:"C 持續性乾咳、流鼻水、濃痰", id:"C Batuk kering terus-menerus, pilek, dahak kental"},
+    {zh:"D 皮膚出現紅疹與全身無力", id:"D Muncul ruam merah pada kulit dan lemas seluruh badan"}
+  ],
+  answer: 2
+},
+{
+  zh: "10. 在預拌場（混凝土場）室內環境中，下列哪一個地方最容易成為被忽視的病媒蚊孳生溫床？",
+  id: "10. Di lingkungan dalam ruangan lokasi batching plant (pabrik beton), tempat manakah yang paling mudah menjadi sarang nyamuk vektor yang terabaikan?",
+  options: [
+    {zh:"A 影印機旁", id:"A Di samping mesin fotokopi"},
+    {zh:"B 鍵盤旁", id:"B Di samping keyboard"},
+    {zh:"C 冰箱盛水盤及插花容器", id:"C Nampan penampung air kulkas dan wadah bunga"},
+    {zh:"D 會議室", id:"D Ruang rapat"}
+  ],
+  answer: 2
+}
+];
+
+// ====== Google Apps Script Web App URL ======
+// 請將下方網址替換為您部署的 Google Apps Script Web App URL
+// Ganti URL di bawah dengan URL Web App Google Apps Script yang sudah Anda deploy
+const GOOGLE_SCRIPT_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+
+const userAnswers = new Array(questions.length).fill(null);
+
+const videoIds = { zh: 'ZSW6ofcEZNI', id: 'EkH_xvNp1PE' };
+
+function switchVideo(lang) {
+  document.getElementById('videoFrame').src = `https://www.youtube.com/embed/${videoIds[lang]}`;
+  document.getElementById('tabZh').classList.toggle('active', lang === 'zh');
+  document.getElementById('tabId').classList.toggle('active', lang === 'id');
+}
+
+function buildForm() {
+  const form = document.getElementById('quizForm');
+  questions.forEach((q, qi) => {
+    const div = document.createElement('div');
+    div.className = 'question';
+    div.id = 'q' + qi;
+
+    const progress = document.createElement('div');
+    progress.className = 'progress';
+    progress.textContent = `第 ${qi+1} / ${questions.length} 題`;
+    div.appendChild(progress);
+
+    const title = document.createElement('div');
+    title.className = 'q-title';
+    title.textContent = q.zh;
+    div.appendChild(title);
+
+    const titleId = document.createElement('div');
+    titleId.className = 'q-title-id';
+    titleId.textContent = q.id;
+    div.appendChild(titleId);
+
+    q.options.forEach((opt, oi) => {
+      const label = document.createElement('label');
+      label.className = 'option';
+      label.id = `q${qi}_opt${oi}`;
+
+      const input = document.createElement('input');
+      input.type = 'radio';
+      input.name = 'q' + qi;
+      input.value = oi;
+      input.onchange = () => selectAnswer(qi, oi);
+
+      label.appendChild(input);
+      const span = document.createElement('span');
+      span.innerHTML = `${opt.zh}<br><span style="color:#777;font-size:0.85em;">${opt.id}</span>`;
+      label.appendChild(span);
+      div.appendChild(label);
+    });
+
+    const feedback = document.createElement('div');
+    feedback.className = 'feedback';
+    feedback.id = 'feedback' + qi;
+    div.appendChild(feedback);
+
+    form.appendChild(div);
+  });
+}
+
+function selectAnswer(qi, oi) {
+  if (userAnswers[qi] !== null) return; // 已作答鎖定 / sudah terkunci
+  userAnswers[qi] = oi;
+  const q = questions[qi];
+  const feedback = document.getElementById('feedback' + qi);
+
+  for (let i = 0; i < q.options.length; i++) {
+    const optEl = document.getElementById(`q${qi}_opt${i}`);
+    optEl.querySelector('input').disabled = true;
+    if (i === q.answer) optEl.classList.add('correct');
+    if (i === oi && oi !== q.answer) optEl.classList.add('incorrect');
+  }
+
+  if (oi === q.answer) {
+    feedback.textContent = '✅ 答對了！ / Benar!';
+    feedback.className = 'feedback correct';
+  } else {
+    feedback.textContent = '❌ 答錯了！ / Salah!';
+    feedback.className = 'feedback incorrect';
+  }
+}
+
+function submitQuiz() {
+  const site = document.getElementById('site').value;
+  const empid = document.getElementById('empid').value.trim();
+  const name = document.getElementById('name').value.trim();
+
+  if (!site || !empid || !name) {
+    alert('請填寫場別、工號與姓名 / Harap isi lokasi, nomor karyawan, dan nama');
+    return;
+  }
+  if (userAnswers.includes(null)) {
+    alert('請完成所有題目 / Harap selesaikan semua soal');
+    return;
+  }
+
+  let score = 0;
+  userAnswers.forEach((a, i) => { if (a === questions[i].answer) score += 10; });
+
+  const submitBtn = document.getElementById('submitBtn');
+  submitBtn.disabled = true;
+  submitBtn.textContent = '送出中... / Mengirim...';
+
+  const payload = {
+    site: site,
+    empid: empid,
+    name: name,
+    score: score,
+    timestamp: new Date().toLocaleString('zh-TW'),
+    answers: userAnswers.map(a => "ABCD"[a]).join(',')
+  };
+
+  fetch(GOOGLE_SCRIPT_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  }).then(() => showResult(score))
+    .catch(() => showResult(score));
+}
+
+function showResult(score) {
+  const box = document.getElementById('resultBox');
+  box.style.display = 'block';
+  box.innerHTML = `測驗完成！您的分數為 ${score} 分<span class="sub">Tes selesai! Nilai Anda adalah ${score} poin</span>`;
+  document.getElementById('submitBtn').textContent = '已送出 / Sudah Dikirim';
+}
+
+buildForm();
+</script>
+</body>
+</html>
